@@ -104,6 +104,9 @@ jobs:
           case "${version}" in
             ''|*SNAPSHOT*) echo "io.freedriver.version must be a release, got '${version}'"; exit 1 ;;
           esac
+          # setup-java restores a saved repository. Drop its freedriver artifacts so this
+          # step has to download them from the registry named below.
+          rm -rf "${HOME}/.m2/repository/io/freedriver"
           settings="$(mktemp "${RUNNER_TEMP}/freedriver-settings.XXXXXX")"
           trap 'rm -f "${settings}"' EXIT
           cat > "${settings}" <<'XML'
