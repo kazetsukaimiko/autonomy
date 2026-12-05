@@ -86,7 +86,7 @@ jobs:
             mvn --batch-mode --no-transfer-progress --settings "${settings}" \
               -Dmaven.repo.local="${HOME}/.m2/repository" \
               org.apache.maven.plugins:maven-dependency-plugin:3.8.1:get \
-              -DremoteRepositories=github::default::https://maven.pkg.github.com/kazetsukaimiko/freedriver \
+              -DremoteRepositories=github::default::https://maven.pkg.github.com/lonewatt/freedriver \
               -Dartifact="io.freedriver:${coordinate%%:*}:${version}:${coordinate##*:}" \
               -Dtransitive=true
           done
